@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfriMeal Planner - Dashboard</title>
+    <link rel="stylesheet" href="afri.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+</head>
+<body>
+    <header class="header" role="banner">
+    <div style="display:flex;align-items:center;gap:18px;width:100%;">
+            <div class="profile-section" style="display:flex;align-items:center;gap:10px;">
+                <label for="avatar-upload" style="cursor:pointer;">
+                    <img id="user-avatar" src="https://ui-avatars.com/api/?name=User&background=2145e4&color=fff&size=48" alt="User Avatar" style="width:40px;height:40px;border-radius:50%;object-fit:cover;vertical-align:middle;">
+                    <input type="file" id="avatar-upload" accept="image/*" style="display:none;">
+                </label>
+                <span id="user-name" style="font-weight:500;">User</span>
+            </div>
+            <a href="dashboard.html" class="logo" aria-label="AfriMeal Planner Home" style="margin-left:18px;">AfriMeal Planner</a>
+            <nav class="nav-buttons" id="main-nav" aria-label="Main Navigation" style="margin-left:auto;">
+                <!-- Notification bell and badge will be injected by JS -->
+                <div class="dropdown" id="main-menu-dropdown" style="display:inline-block;position:relative;">
+                    <button class="btn btn-secondary" id="dropdown-btn" aria-haspopup="true" aria-expanded="false" aria-label="Open main menu" style="display:flex;align-items:center;gap:6px;">
+                        <span class="material-symbols-outlined" aria-hidden="true">menu</span> Menu
+                    </button>
+                    <div class="dropdown-menu" id="dropdown-menu" style="display:none;position:absolute;right:0;top:110%;background:var(--card-bg,#fff);box-shadow:0 4px 16px rgba(0,0,0,0.12);border-radius:10px;min-width:180px;z-index:2000;">
+                        <a href="#dashboard-section" class="dropdown-item" id="nav-dashboard"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span> Dashboard</a>
+                        <a href="#recipes-section" class="dropdown-item" id="nav-recipes"><span class="material-symbols-outlined" aria-hidden="true">restaurant_menu</span> Recipes</a>
+                        <a href="#meal-counter-section" class="dropdown-item" id="nav-meal-counter"><span class="material-symbols-outlined" aria-hidden="true">counter_1</span> Meal Counter</a>
+                        <a href="#planner-section" class="dropdown-item" id="nav-planner"><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span> Planner</a>
+                        <a href="#faq-section" class="dropdown-item" id="nav-faq"><span class="material-symbols-outlined" aria-hidden="true">help</span> FAQ</a>
+                        <a href="#contact-section" class="dropdown-item" id="nav-contact"><span class="material-symbols-outlined" aria-hidden="true">mail</span> Contact</a>
+                    </div>
+                </div>
+            </nav>
+            <button id="nav-toggle" class="btn btn-secondary" aria-label="Open navigation menu" style="display:none;font-size:22px;">Menu</button>
+        </div>
+    </header>
+    <main class="container" role="main">
+        <!-- SPA Sections: Only one is visible at a time -->
+        <section id="dashboard-section" class="spa-section" style="display:block;">
+            <!-- Welcome Section -->
+            <div class="dashboard-header">
+                <h1>Welcome back, <span id="user-greeting">User</span>!</h1>
+                <p class="dashboard-subtitle">Here's your meal planning overview for today</p>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid" aria-label="Dashboard Overview">
+                
+                <!-- Daily Progress Card -->
+                <div class="card progress-card" aria-labelledby="daily-progress-title">
+                    <h3 id="daily-progress-title">Daily Progress</h3>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span id="calorie-goal-label">Daily Calorie Goal</span>
+                            <span id="progress-text" aria-labelledby="calorie-goal-label">1150 / 2000 kcal</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 57.5%"></div>
+                        </div>
+                    </div>
+                    <div class="calorie-stats" aria-label="Calorie Stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="consumed-calories">1150</div>
+                            <div class="stat-label">Consumed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="remaining-calories">850</div>
+                            <div class="stat-label">Remaining</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="progress-percentage">58%</div>
+                            <div class="stat-label">Progress</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Card -->
+                <div class="card stats-card" aria-labelledby="quick-stats-title">
+                    <h3 id="quick-stats-title">Quick Stats</h3>
+                    <div class="quick-stats-grid">
+                        <div class="quick-stat">
+                            <div class="stat-icon">Meals</div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Meals Today</div>
+                        </div>
+                        <div class="quick-stat">
+                            <div class="stat-icon">Water</div>
+                            <div class="stat-value">6/8</div>
+                            <div class="stat-label">Water Glasses</div>
+                        </div>
+                        <div class="quick-stat">
+                            <div class="stat-icon">Goals</div>
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Days Streak</div>
+                        </div>
+                        <div class="quick-stat">
+                            <div class="stat-icon">Progress</div>
+                            <div class="stat-value">92%</div>
+                            <div class="stat-label">Weekly Goal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Meals Card -->
+                <div class="card meals-card" aria-labelledby="todays-meals-title">
+                    <h3 id="todays-meals-title">Today's Meals</h3>
+                    <div class="meals-summary" aria-label="Today Meals Summary">
+                        <div class="meal-summary-item">
+                            <div class="meal-time">Breakfast</div>
+                            <div class="meal-content">
+                                <div class="meal-name">Chapati with Tea & Banana</div>
+                                <div class="meal-macros">P: 8g | C: 45g | F: 8g</div>
+                            </div>
+                            <div class="meal-calories">280 kcal</div>
+                        </div>
+                        <div class="meal-summary-item">
+                            <div class="meal-time">Snack</div>
+                            <div class="meal-content">
+                                <div class="meal-name">Roasted Groundnuts & Mango</div>
+                                <div class="meal-macros">P: 12g | C: 25g | F: 15g</div>
+                            </div>
+                            <div class="meal-calories">320 kcal</div>
+                        </div>
+                        <div class="meal-summary-item">
+                            <div class="meal-time">Lunch</div>
+                            <div class="meal-content">
+                                <div class="meal-name">Ugali with Sukuma Wiki & Fish</div>
+                                <div class="meal-macros">P: 25g | C: 55g | F: 12g</div>
+                            </div>
+                            <div class="meal-calories">550 kcal</div>
+                        </div>
+                        <div class="meal-summary-item pending">
+                            <div class="meal-time">Dinner</div>
+                            <div class="meal-content">
+                                <div class="meal-name">Not planned yet</div>
+                                <div class="meal-macros">Tap to add meal</div>
+                            </div>
+                            <div class="meal-calories">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations Card -->
+                <div class="card recommendations-card" aria-labelledby="recommendations-title">
+                    <h3 id="recommendations-title">Smart Recommendations</h3>
+                    <div class="recommended-meals" aria-label="Recommended Meals">
+                        <div class="recommendation-header">
+                            <span class="remaining-calories-badge">850 kcal remaining</span>
+                        </div>
+                        <div class="recommendation-item featured">
+                            <div class="meal-time">Dinner</div>
+                            <div class="meal-content">
+                                <div class="meal-name">Nyama Choma with Ugali & Kachumbari</div>
+                                <div class="meal-macros">P: 35g | C: 45g | F: 18g</div>
+                            </div>
+                            <div class="meal-calories">520 kcal</div>
+                            <button class="add-meal-btn">+ Add</button>
+                        </div>
+                        <div class="recommendation-item">
+                            <div class="meal-time">Evening Snack</div>
+                            <div class="meal-content">
+                                <div class="meal-name">Yogurt with Honey & Nuts</div>
+                                <div class="meal-macros">P: 15g | C: 20g | F: 12g</div>
+                            </div>
+                            <div class="meal-calories">330 kcal</div>
+                            <button class="add-meal-btn">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions Card -->
+                <div class="card actions-card" aria-labelledby="quick-actions-title">
+                    <h3 id="quick-actions-title">Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn primary" onclick="showSection('meal-counter-section')">
+                            <span class="action-icon">Log</span>
+                            <span class="action-text">Log Meal</span>
+                        </button>
+                        <button class="action-btn secondary" onclick="showSection('planner-section')">
+                            <span class="action-icon">Plan</span>
+                            <span class="action-text">Plan Week</span>
+                        </button>
+                        <button class="action-btn secondary" onclick="showSection('recipes-section')">
+                            <span class="action-icon">Browse</span>
+                            <span class="action-text">Browse Recipes</span>
+                        </button>
+                        <button class="action-btn secondary" onclick="generateReport()">
+                            <span class="action-icon">Report</span>
+                            <span class="action-text">View Report</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Weekly Overview Card -->
+                <div class="card weekly-card" aria-labelledby="weekly-overview-title">
+                    <h3 id="weekly-overview-title">This Week</h3>
+                    <div class="weekly-summary">
+                        <div class="week-stat">
+                            <span class="week-label">Avg. Daily Calories</span>
+                            <span class="week-value">1,875 kcal</span>
+                        </div>
+                        <div class="week-stat">
+                            <span class="week-label">Meals Logged</span>
+                            <span class="week-value">18/21</span>
+                        </div>
+                        <div class="week-stat">
+                            <span class="week-label">Goal Achievement</span>
+                            <span class="week-value">85%</span>
+                        </div>
+                    </div>
+                    <div class="week-chart">
+                        <div class="chart-placeholder">
+                            Weekly progress chart will load here
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+            <section id="recipes-section" class="spa-section" style="display:none;">
+                <!-- Recipe Selection and Details -->
+                <div class="recipe-container">
+                    <div class="recipe-header">
+                        <h2>African Recipe Collection</h2>
+                        <p>Discover authentic African recipes with detailed nutritional information</p>
+                    </div>
+                    
+                    <!-- Recipe Selection -->
+                    <div class="recipe-selector card">
+                        <h3>Select a Recipe</h3>
+                        <div class="recipe-selection-grid">
+                            <div class="recipe-card" data-recipe="jollof-rice">
+                                <div class="recipe-image">Rice</div>
+                                <h4>Jollof Rice</h4>
+                                <p>Nigerian classic</p>
+                            </div>
+                            <div class="recipe-card" data-recipe="ugali-sukuma">
+                                <div class="recipe-image">Ugali</div>
+                                <h4>Ugali & Sukuma Wiki</h4>
+                                <p>Kenyan staple</p>
+                            </div>
+                            <div class="recipe-card" data-recipe="nyama-choma">
+                                <div class="recipe-image">Meat</div>
+                                <h4>Nyama Choma</h4>
+                                <p>Grilled meat</p>
+                            </div>
+                            <div class="recipe-card" data-recipe="injera-doro">
+                                <div class="recipe-image">Injera</div>
+                                <h4>Injera & Doro Wat</h4>
+                                <p>Ethiopian traditional</p>
+                            </div>
+                            <div class="recipe-card" data-recipe="tagine">
+                                <div class="recipe-image">Tagine</div>
+                                <h4>Moroccan Tagine</h4>
+                                <p>Slow-cooked stew</p>
+                            </div>
+                            <div class="recipe-card" data-recipe="bobotie">
+                                <div class="recipe-image">Bobotie</div>
+                                <h4>Bobotie</h4>
+                                <p>South African dish</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe Details Card -->
+                    <div class="card recipe-details" id="recipe-details-card" style="display:none;">
+                        <div class="recipe-title-section">
+                            <h2 id="recipe-title">Select a recipe to view details</h2>
+                            <div class="recipe-meta">
+                                <span class="recipe-time" id="recipe-time">0 min</span>
+                                <span class="recipe-difficulty" id="recipe-difficulty">Easy</span>
+                                <span class="recipe-servings" id="recipe-servings">0 servings</span>
+                            </div>
+                        </div>
+
+                        <!-- Macronutrient Breakdown Section -->
+                        <div class="macronutrient-section">
+                            <h3>Nutritional Breakdown</h3>
+                            <div class="nutrition-summary">
+                                <div class="nutrition-item">
+                                    <span class="nutrition-label">Calories</span>
+                                    <span class="nutrition-value" id="total-calories">0 kcal</span>
+                                </div>
+                                <div class="nutrition-item">
+                                    <span class="nutrition-label">Protein</span>
+                                    <span class="nutrition-value" id="total-protein">0g</span>
+                                </div>
+                                <div class="nutrition-item">
+                                    <span class="nutrition-label">Carbs</span>
+                                    <span class="nutrition-value" id="total-carbs">0g</span>
+                                </div>
+                                <div class="nutrition-item">
+                                    <span class="nutrition-label">Fat</span>
+                                    <span class="nutrition-value" id="total-fat">0g</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Macronutrient Visual Chart -->
+                            <div class="macro-chart">
+                                <h4>Macronutrient Distribution</h4>
+                                <div class="macro-bars">
+                                    <div class="macro-bar">
+                                        <div class="macro-label">
+                                            <span class="macro-name">Protein</span>
+                                            <span class="macro-percentage" id="protein-percentage">0%</span>
+                                        </div>
+                                        <div class="macro-progress">
+                                            <div class="macro-fill protein" id="protein-bar" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="macro-bar">
+                                        <div class="macro-label">
+                                            <span class="macro-name">Carbohydrates</span>
+                                            <span class="macro-percentage" id="carbs-percentage">0%</span>
+                                        </div>
+                                        <div class="macro-progress">
+                                            <div class="macro-fill carbs" id="carbs-bar" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="macro-bar">
+                                        <div class="macro-label">
+                                            <span class="macro-name">Fat</span>
+                                            <span class="macro-percentage" id="fat-percentage">0%</span>
+                                        </div>
+                                        <div class="macro-progress">
+                                            <div class="macro-fill fat" id="fat-bar" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tabbed Recipe Details -->
+                        <div class="tabs">
+                            <button class="tab-btn active" data-tab="ingredients">Ingredients</button>
+                            <button class="tab-btn" data-tab="steps">Steps</button>
+                            <button class="tab-btn" data-tab="nutrition">Detailed Nutrition</button>
+                        </div>
+                        <div class="tab-content">
+                            <div id="ingredients" class="tab-panel active">
+                                <h3>Ingredients</h3>
+                                <div id="ingredients-list">
+                                    <p>Select a recipe to view ingredients</p>
+                                </div>
+                            </div>
+                            <div id="steps" class="tab-panel">
+                                <h3>Cooking Steps</h3>
+                                <div id="steps-list">
+                                    <p>Select a recipe to view cooking instructions</p>
+                                </div>
+                            </div>
+                            <div id="nutrition" class="tab-panel">
+                                <h3>Detailed Nutrition Information</h3>
+                                <div id="detailed-nutrition">
+                                    <div class="nutrition-grid">
+                                        <div class="nutrition-detail">
+                                            <span class="nutrient-name">Fiber</span>
+                                            <span class="nutrient-value" id="fiber-value">0g</span>
+                                        </div>
+                                        <div class="nutrition-detail">
+                                            <span class="nutrient-name">Sugar</span>
+                                            <span class="nutrient-value" id="sugar-value">0g</span>
+                                        </div>
+                                        <div class="nutrition-detail">
+                                            <span class="nutrient-name">Sodium</span>
+                                            <span class="nutrient-value" id="sodium-value">0mg</span>
+                                        </div>
+                                        <div class="nutrition-detail">
+                                            <span class="nutrient-name">Potassium</span>
+                                            <span class="nutrient-value" id="potassium-value">0mg</span>
+                                        </div>
+                                        <div class="nutrition-detail">
+                                            <span class="nutrient-name">Vitamin A</span>
+                                            <span class="nutrient-value" id="vitamin-a-value">0%</span>
+                                        </div>
+                                        <div class="nutrition-detail">
+                                            <span class="nutrient-name">Vitamin C</span>
+                                            <span class="nutrient-value" id="vitamin-c-value">0%</span>
+                                        </div>
+                                        <div class="nutrition-detail">
+                                            <span class="nutrient-name">Calcium</span>
+                                            <span class="nutrient-value" id="calcium-value">0%</span>
+                                        </div>
+                                        <div class="nutrition-detail">
+                                            <span class="nutrient-name">Iron</span>
+                                            <span class="nutrient-value" id="iron-value">0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="recipe-actions">
+                            <button class="btn btn-primary" id="add-to-meal-plan">Add to Meal Plan</button>
+                            <button class="btn btn-secondary" id="save-recipe">Save Recipe</button>
+                            <button class="btn btn-secondary" id="share-recipe">Share</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="meal-counter-section" class="spa-section" style="display:none;">
+                <!-- Sidebar with meal counter and quick links -->
+                <aside class="sidebar card" style="max-width:340px;margin:32px auto;">
+                    <h3>Meal Counter</h3>
+                    <div class="counter-section">
+                        <div class="counter-display">
+                            <span id="meal-counter">0</span>
+                            <p>Meals Planned</p>
+                        </div>
+                        <div class="counter-buttons">
+                            <button id="decrease-btn" class="btn btn-red">➖</button>
+                            <button id="reset-btn" class="btn btn-gray">Reset</button>
+                            <button id="increase-btn" class="btn btn-green">➕</button>
+                        </div>
+                        <p id="counter-message"></p>
+                    </div>
+                    <h3>Quick Links</h3>
+                    <ul class="cuisine-list">
+                        <li>Nigerian Recipes</li>
+                        <li>Ethiopian Dishes</li>
+                        <li>Moroccan Food</li>
+                        <li>South African Meals</li>
+                        <li>Kenyan Recipes</li>
+                    </ul>
+                </aside>
+            </section>
+            <section id="planner-section" class="spa-section" style="display:none;">
+                <!-- Weekly Meal Planner Grid -->
+                <div class="planner card" style="max-width:900px;margin:32px auto;">
+                    <h2>Weekly Meal Planner</h2>
+                    <div class="days-grid">
+                        <div class="day-card">
+                            <h3>Monday</h3>
+                            <div class="meal-slot" data-meal="breakfast"><strong>Breakfast:</strong> <span>Click to add</span></div>
+                            <div class="meal-slot" data-meal="lunch"><strong>Lunch:</strong> <span>Click to add</span></div>
+                            <div class="meal-slot" data-meal="dinner"><strong>Dinner:</strong> <span>Click to add</span></div>
+                        </div>
+                        <div class="day-card">
+                            <h3>Tuesday</h3>
+                            <div class="meal-slot" data-meal="breakfast"><strong>Breakfast:</strong> <span>Click to add</span></div>
+                            <div class="meal-slot" data-meal="lunch"><strong>Lunch:</strong> <span>Click to add</span></div>
+                            <div class="meal-slot" data-meal="dinner"><strong>Dinner:</strong> <span>Click to add</span></div>
+                        </div>
+                        <div class="day-card">
+                            <h3>Wednesday</h3>
+                            <div class="meal-slot" data-meal="breakfast"><strong>Breakfast:</strong> <span>Click to add</span></div>
+                            <div class="meal-slot" data-meal="lunch"><strong>Lunch:</strong> <span>Click to add</span></div>
+                            <div class="meal-slot" data-meal="dinner"><strong>Dinner:</strong> <span>Click to add</span></div>
+                        </div>
+                    </div>
+                    <div class="meal-options">
+                        <h3>Choose a Meal</h3>
+                        <button class="meal-btn" data-meal="Jollof Rice">Jollof Rice</button>
+                        <button class="meal-btn" data-meal="Ugali">Ugali</button>
+                        <button class="meal-btn" data-meal="Injera">Injera</button>
+                        <button class="meal-btn" data-meal="Biltong">Biltong</button>
+                    </div>
+                    <p id="planner-message"></p>
+                </div>
+            </section>
+            <section id="faq-section" class="spa-section" style="display:none;">
+                <!-- Enhanced FAQ Section -->
+                <div class="card" style="max-width:700px;margin:32px auto;">
+                    <h3>Meal Planning Tips (FAQ)</h3>
+                    <div class="faq-item">
+                        <button class="faq-question">How do I start meal planning? <span class="faq-icon">▼</span></button>
+                        <div class="faq-answer"><p>Plan your meals on Sunday for the whole week. Write down what you want to eat each day.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What should I buy at the store? <span class="faq-icon">▼</span></button>
+                        <div class="faq-answer"><p>Make a shopping list based on your meal plan. Include all ingredients you need for the week.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How can I save time cooking? <span class="faq-icon">▼</span></button>
+                        <div class="faq-answer"><p>Prep vegetables on weekends. Cook rice and meat in big batches to use during the week.</p></div>
+                    </div>
+                </div>
+            </section>
+            <section id="contact-section" class="spa-section" style="display:none;">
+                <!-- Enhanced Contact Section -->
+                <div class="card" style="max-width:700px;margin:32px auto;">
+                    <h2>Contact Us</h2>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name:</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name">
+                            <span class="error" id="name-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email">
+                            <span class="error" id="email-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone (optional):</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Your phone number">
+                            <span class="error" id="phone-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="favorite-cuisine">Favorite African Cuisine:</label>
+                            <select id="favorite-cuisine" name="favorite-cuisine">
+                                <option value="">Choose one</option>
+                                <option value="west-african">West African</option>
+                                <option value="east-african">East African</option>
+                                <option value="north-african">North African</option>
+                                <option value="south-african">Southern African</option>
+                            </select>
+                            <span class="error" id="cuisine-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message:</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell us about your meal planning needs..."></textarea>
+                            <span class="error" id="message-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                Send me weekly meal planning tips
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" name="terms">
+                                I agree to the terms and conditions
+                            </label>
+                            <span class="error" id="terms-error"></span>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                    <div id="success-message" class="success-box hidden">
+                        <h3>Message Sent!</h3>
+                        <p>Thank you! We'll get back to you soon with meal planning tips.</p>
+                    </div>
+                </div>
+            </section>
+            <!-- Macronutrient Breakdown Card -->
+            <section class="card" aria-labelledby="macro-breakdown-title">
+                <h3 id="macro-breakdown-title">Macronutrient Breakdown</h3>
+                <div class="chart-container" aria-label="Macronutrient Pie Chart">
+                    <canvas class="pie-chart" id="macro-chart" role="img" aria-label="Macronutrient Pie Chart"></canvas>
+                </div>
+                <div class="macro-info">
+                    <div class="macro-details">
+                        <div class="macro-item">
+                            <div class="macro-color protein"></div>
+                            <div class="macro-text">
+                                <strong>Protein</strong> - Builds and repairs muscles, supports immune function
+                            </div>
+                        </div>
+                        <div class="macro-item">
+                            <div class="macro-color carbs"></div>
+                            <div class="macro-text">
+                                <strong>Carbohydrates</strong> - Primary energy source for daily activities
+                            </div>
+                        </div>
+                        <div class="macro-item">
+                            <div class="macro-color fats"></div>
+                            <div class="macro-text">
+                                <strong>Fats</strong> - Essential for hormone production and nutrient absorption
+                            </div>
+                        </div>
+                    </div>
+                    <div class="macro-tips">
+                        <h4> Daily Recommendations:</h4>
+                        <ul>
+                            <li><strong>Protein:</strong> 10-35% of daily calories</li>
+                            <li><strong>Carbs:</strong> 45-65% of daily calories</li>
+                            <li><strong>Fats:</strong> 20-35% of daily calories</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <!-- Recipe Suggestions Card -->
+            <section class="card" aria-labelledby="recipe-suggestions-title">
+                <h3 id="recipe-suggestions-title">Recipe Suggestions</h3>
+                <div class="recipe-search">
+                    <form class="search-form" role="search" aria-label="Recipe Search" onsubmit="event.preventDefault(); generateRecipes();">
+                        <input type="text" class="ingredient-input" id="ingredients-input" aria-label="Ingredients" placeholder="Enter ingredients (e.g., chicken, tomatoes, rice)">
+                        <button class="btn btn-primary" type="submit">
+                            <span id="generate-btn-text">Generate Recipes</span>
+                        </button>
+                    </form>
+                    <label for="region-select" class="form-label" style="display:none;">Region</label>
+                    <select class="form-select" id="region-select" aria-label="Region">
+                        <option value="East Africa">East Africa</option>
+                        <option value="West Africa">West Africa</option>
+                        <option value="North Africa">North Africa</option>
+                        <option value="Southern Africa">Southern Africa</option>
+                        <option value="Central Africa">Central Africa</option>
+                    </select>
+                </div>
+                <div class="recipe-grid" id="recipe-grid">
+                    <!-- Recipe cards will be populated here -->
+                </div>
+            </section>
+            <!-- Today's Meals Card -->
+            <section class="card" aria-labelledby="logged-meals-title">
+                <h3 id="logged-meals-title">Today's Logged Meals</h3>
+                <!-- Meal Logging Form -->
+                <form class="meal-form" aria-label="Meal Logging Form" onsubmit="event.preventDefault(); logMeal();">
+                    <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                        <div class="form-group" style="flex: 2;">
+                            <label class="form-label" for="meal-name">Meal Name</label>
+                            <input type="text" class="form-input" id="meal-name" aria-required="true" placeholder="e.g., Ugali with Sukuma Wiki">
+                            <div id="meal-name-feedback" style="font-size:0.98em;color:#657ced;margin-top:4px;min-height:18px;"></div>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label" for="meal-calories">Calories</label>
+                            <input type="number" class="form-input" id="meal-calories" aria-required="true" placeholder="300">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label" for="meal-protein">Protein (g)</label>
+                            <input type="number" class="form-input" id="meal-protein" aria-required="true" placeholder="20">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label" for="meal-carbs">Carbs (g)</label>
+                            <input type="number" class="form-input" id="meal-carbs" aria-required="true" placeholder="45">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label" for="meal-fats">Fats (g)</label>
+                            <input type="number" class="form-input" id="meal-fats" aria-required="true" placeholder="8">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label" for="meal-type">Meal Type</label>
+                            <select class="form-select" id="meal-type" aria-required="true">
+                                <option value="Breakfast">Breakfast</option>
+                                <option value="Lunch">Lunch</option>
+                                <option value="Dinner">Dinner</option>
+                                <option value="Snack">Snack</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" type="submit">
+                        <span id="log-btn-text">Log Meal</span>
+                    </button>
+                </form>
+                <div class="meals-list" id="meals-list">
+                    <!-- Logged meals will be populated here -->
+                </div>
+            </section>
+        </section>
+    </main>
+    <script src="afri.js" defer></script>
+    <div id="toast-container" aria-live="polite" aria-atomic="true" style="position:fixed;top:20px;right:20px;z-index:9999;"></div>
+</body>
+</html>
